@@ -39,8 +39,8 @@ public static class BuildBundle
         if (manifest == null)
             throw new System.Exception("Shader bundle build failed.");
 
-        // Copied straight into the menu's embedded resources so the next menu build picks it up
-        string menuResources = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "Resources", "Client", BundleName));
+        // Copied straight into the plugin's embedded resources so the next plugin build picks it up
+        string menuResources = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "Resources", BundleName));
         File.Copy(Path.Combine(output, BundleName), menuResources, true);
         Debug.Log($"[Seralyth] Built {BundleName} and copied it to {menuResources}");
     }
