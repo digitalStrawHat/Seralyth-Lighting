@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+*.user
+
+# Unity shader bundle project
+ShaderBundle/Library/
+ShaderBundle/Temp/
+ShaderBundle/Logs/
+ShaderBundle/UserSettings/
+ShaderBundle/Build/
+ShaderBundle/build.log
+ShaderBundle/*.csproj
+ShaderBundle/*.sln
