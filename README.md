@@ -72,6 +72,12 @@ The shaders live in `ShaderBundle/`, a Unity 6000.2.9f1 project (URP 17). Build 
 
 It writes `Resources/seralythshaders`, which is embedded in the plugin.
 
+## Notes
+
+-There is a bug where shadows can be noclipped through walls
+-I am still working on getting the shadows to line up with the sun
+-These shadows are NOT FINAL and may be changed or altered in the future
+
 ## License
 
 GPL-3.0, the same as Seralyth Menu. See [LICENSE](LICENSE).
