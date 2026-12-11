@@ -74,9 +74,9 @@ It writes `Resources/seralythshaders`, which is embedded in the plugin.
 
 ## Notes
 
--There is a bug where shadows can be noclipped through walls
--I am still working on getting the shadows to line up with the sun
--These shadows are NOT FINAL and may be changed or altered in the future
+- There is a bug where shadows can be noclipped through walls
+- I am still working on getting the shadows to line up with the sun
+- These shadows are NOT FINAL and may be changed or altered in the future
 
 ## License
 
