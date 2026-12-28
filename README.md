@@ -1,10 +1,23 @@
 # Seralyth Lighting
 
 A plugin for [Seralyth Menu](https://github.com/Seralyth/Seralyth-Menu) that adds real-looking shadows and light to
-Gorilla Tag: player-shaped and ray traced shadows, god rays, and lamps you can mark as light sources. Everything is
+Gorilla Tag: ray traced shadows, reflections, ambient occlusion, god rays, and lamps you can mark as light sources. Everything is
 local: only you see it, and nothing is sent to other players.
 
 Works on PC VR (SteamVR, DirectX 11) and in PC-only (no headset) mode.
+
+## What's new
+
+### 1.1.0
+- **New: Ambient Occlusion**, with a strength setting.
+- **New: Reflections**, with a strength setting and an option for every surface.
+- Ray traced shadows show up in reflections, and no longer darken water and glass because of things behind them.
+- **Mic fix:** your microphone keeps working after you leave a lobby and join another.
+- **Mic fix:** if Windows cuts the microphone off, for example when headphones connect, it restarts by itself.
+
+### 1.0.0
+- First release: ray traced, soft, shaped and realtime shadows, god rays, sun/moon tracking, light points, and the fix
+  for players vanishing under the beach map.
 
 ## Installing
 
@@ -32,6 +45,18 @@ The buttons appear at the bottom of **Visual Mods**.
 - **God Rays (Prototype)**: beams of light fanning out from the sun or moon, cut off by trees, buildings and players.
   Warm white by day, orange at sunrise and sunset, pale blue at night.
 
+### Ambient occlusion
+- **Ambient Occlusion**: darkens corners, creases and the ground right under things, where less light reaches.
+- **Change Ambient Occlusion Strength**: Subtle, Normal, Strong or Max.
+
+### Reflections
+- **Reflections**: floors reflect what's on screen, most strongly at low angles, like polished or wet ground. Ray traced
+  shadows and ambient occlusion show up in them too.
+- **Change Reflection Strength**: Subtle, Normal, Strong or Max.
+- **Reflections On Every Surface**: walls and other surfaces reflect as well.
+
+Reflections can only show what's already on your screen, so the underside of something floating is left blank.
+
 ### Sun and moon
 - **Automatic sun/moon tracking**: a tiny hidden camera looks at the sky every few seconds and follows the
   brightest spot, so shadows and rays line up with the sun or moon painted in the sky.
@@ -47,10 +72,14 @@ The buttons appear at the bottom of **Visual Mods**.
 
 Sky points and light points are saved in `Gorilla Tag\Seralyth Menu\Shadows`.
 
-### Game fix
+### Game fixes
 - Players sometimes vanished to a spot under the beach map while their voice kept working. A destroyed snowball was
   throwing an error during player setup, which stopped the game from finishing it. The plugin catches that error so
   the player is placed properly.
+
+- After leaving your first lobby, the game could try to use a microphone recorder that no longer existed, leaving you
+  muted ("Your mic is not recording") until you restarted. The plugin gives it a working one.
+- Windows can stop the microphone when an audio device connects or disconnects. The plugin notices and restarts it.
 
 ## Building from source
 

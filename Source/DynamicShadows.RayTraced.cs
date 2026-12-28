@@ -595,7 +595,8 @@ namespace SeralythLighting
             public TracedShadowPass(Material material)
             {
                 this.material = material;
-                renderPassEvent = RenderPassEvent.AfterRenderingTransparents;
+                // Straight after solid objects, before URP copies the picture for reflections, so reflections show shadows
+                renderPassEvent = RenderPassEvent.AfterRenderingOpaques;
                 ConfigureInput(ScriptableRenderPassInput.Depth); // Makes URP keep a depth texture for the shader to read
             }
 

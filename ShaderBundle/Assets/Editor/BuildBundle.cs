@@ -14,6 +14,8 @@ public static class BuildBundle
     {
         "Assets/Shaders/SeralythRayTracedShadows.shader",
         "Assets/Shaders/SeralythGodRays.shader",
+        "Assets/Shaders/SeralythAmbientOcclusion.shader",
+        "Assets/Shaders/SeralythReflections.shader",
     };
 
     [MenuItem("Seralyth/Build Shader Bundle")]

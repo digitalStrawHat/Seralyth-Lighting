@@ -31,7 +31,7 @@ namespace SeralythLighting
     public static class Plugin
     {
         public static readonly string Name = "Seralyth Lighting";
-        public static readonly string Description = "Shaped and ray traced shadows, god rays, light points and automatic sun/moon tracking. Adds buttons to Visual Mods.";
+        public static readonly string Description = "Ray traced shadows, reflections, ambient occlusion, god rays, light points and automatic sun/moon tracking. Adds buttons to Visual Mods.";
 
         private const string Category = "Visual Mods";
         private static Harmony harmony;
@@ -46,7 +46,7 @@ namespace SeralythLighting
             }
             catch (Exception exception)
             {
-                LogManager.LogWarning($"Seralyth Lighting couldn't apply its game fix: {exception.Message}");
+                LogManager.LogWarning($"Seralyth Lighting couldn't apply its game fixes: {exception.Message}");
             }
 
             buttons = CreateButtons();
@@ -84,6 +84,11 @@ namespace SeralythLighting
             new ButtonInfo { buttonText = "Ray Traced Shadows", enableMethod = DynamicShadows.EnableRayTracedShadows, method = DynamicShadows.RayTracedShadows, disableMethod = DynamicShadows.DisableRayTracedShadows, toolTip = "Traces rays from every pixel towards the sun, moon and light points for soft, correctly shaped shadows on everything. Turn off Soft Shadows while using it."},
             new ButtonInfo { buttonText = "God Rays (Prototype)", enableMethod = DynamicShadows.EnableGodRays, method = DynamicShadows.GodRays, disableMethod = DynamicShadows.DisableGodRays, toolTip = "Adds beams of light from the sun or moon that get cut off by trees, buildings and players."},
             new ButtonInfo { buttonText = "Realtime Shadows (Experimental)", enableMethod = DynamicShadows.EnableRealtimeShadows, method = DynamicShadows.RealtimeShadows, disableMethod = DynamicShadows.DisableRealtimeShadows, toolTip = "Turns on Unity's realtime sun shadows. Only shows on surfaces that support them, and costs more performance."},
+            new ButtonInfo { buttonText = "Ambient Occlusion", enableMethod = DynamicShadows.EnableAmbientOcclusion, method = DynamicShadows.AmbientOcclusion, disableMethod = DynamicShadows.DisableAmbientOcclusion, toolTip = "Darkens corners, creases and the ground right under things, where less light reaches."},
+            new ButtonInfo { buttonText = "Change Ambient Occlusion Strength", overlapText = "Change Ambient Occlusion Strength <color=grey>[</color><color=green>Normal</color><color=grey>]</color>", method =() => DynamicShadows.ChangeAmbientOcclusionStrength(), enableMethod =() => DynamicShadows.ChangeAmbientOcclusionStrength(), disableMethod =() => DynamicShadows.ChangeAmbientOcclusionStrength(false), incremental = true, isTogglable = false, toolTip = "Sets how dark ambient occlusion gets."},
+            new ButtonInfo { buttonText = "Reflections", enableMethod = DynamicShadows.EnableReflections, method = DynamicShadows.Reflections, disableMethod = DynamicShadows.DisableReflections, toolTip = "Floors reflect what's on screen, most strongly at low angles, like polished or wet ground."},
+            new ButtonInfo { buttonText = "Change Reflection Strength", overlapText = "Change Reflection Strength <color=grey>[</color><color=green>Normal</color><color=grey>]</color>", method =() => DynamicShadows.ChangeReflectionStrength(), enableMethod =() => DynamicShadows.ChangeReflectionStrength(), disableMethod =() => DynamicShadows.ChangeReflectionStrength(false), incremental = true, isTogglable = false, toolTip = "Sets how strong reflections are."},
+            new ButtonInfo { buttonText = "Reflections On Every Surface", enableMethod =() => DynamicShadows.reflectionsEverywhere = true, disableMethod =() => DynamicShadows.reflectionsEverywhere = false, toolTip = "Lets walls and other surfaces reflect too, not just floors."},
 
             new ButtonInfo { buttonText = "Set Sky Point (Look At Sun/Moon)", method = DynamicShadows.AimSkyPoint, isTogglable = false, toolTip = "Gives you 3 seconds to look at the sun or moon, then saves it for the current time of day. Optional: the sun and moon are found automatically."},
             new ButtonInfo { buttonText = "Show Sky Point", method = DynamicShadows.ShowSkyPoint, disableMethod = DynamicShadows.HideSkyPoint, toolTip = "Shows a marker where shadows think the sun or moon is, so you can check it lines up."},
